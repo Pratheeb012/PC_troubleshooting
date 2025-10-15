@@ -1,0 +1,362 @@
+/* --- MODERN DARK THEME STYLES (Humanized Variable Names) --- */
+:root {
+    --color-background-primary: #1a1c23;
+    --color-background-card: #252832;
+    --color-blue-accent: #00aaff;
+    --color-cyan-glow: #00e5ff;
+    
+    --color-text-main: #e6e6e6;
+    --color-text-subtle: #a0a0a0;
+    --color-border-subtle: rgba(0, 170, 255, 0.2);
+    --style-shadow-depth: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background-primary);
+    color: var(--color-text-main);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--color-blue-accent), var(--color-cyan-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+.header p {
+    color: var(--color-text-subtle);
+    font-size: 1.1rem;
+}
+
+/* Mode Toggle Button */
+#device-mode-toggle {
+    background: var(--color-background-card);
+    border: 1px solid var(--color-blue-accent);
+    color: var(--color-blue-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+#device-mode-toggle.mobile-mode {
+    border-color: #ff8c00; 
+    color: #ff8c00;
+}
+#device-mode-toggle:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Platform Selection Buttons */
+#platform-options-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    justify-content: center;
+    min-height: 40px; 
+}
+.platform-select-button {
+    background: var(--color-background-card);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-subtle);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.platform-select-button:hover {
+    border-color: var(--color-blue-accent);
+    color: var(--color-blue-accent);
+}
+.platform-select-button.is-active-platform {
+    background: var(--color-blue-accent);
+    border-color: var(--color-blue-accent);
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 170, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Input Wrapper (Row of controls) */
+.query-controls-group {
+    display: flex;
+    gap: 1rem;
+    background: var(--color-background-card);
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: var(--style-shadow-depth);
+    margin-bottom: 2rem;
+    border: 1px solid var(--color-border-subtle);
+}
+#user-query-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-main);
+    font-size: 1.1rem;
+    outline: none;
+}
+
+/* Custom Upload Button Styling */
+#upload-label-button {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+    border-radius: 8px;
+    font-size: 0.9rem; 
+}
+#upload-label-button:hover {
+    border-color: var(--color-cyan-glow);
+    color: var(--color-cyan-glow);
+}
+
+#analyze-button {
+    background: var(--color-blue-accent);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+#analyze-button:hover {
+    background: var(--color-cyan-glow);
+}
+#analyze-button:active {
+    transform: scale(0.98);
+}
+#analyze-button:disabled {
+    background: var(--color-text-subtle);
+    cursor: not-allowed;
+}
+
+/* Image Preview Area */
+#screenshot-preview-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: var(--color-background-card);
+    border-radius: 12px;
+    border: 1px solid var(--color-border-subtle);
+    transition: all 0.3s ease;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+#screenshot-preview-image {
+    max-width: 100%;
+    max-height: 150px;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+#preview-file-name {
+    color: var(--color-text-subtle);
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    word-break: break-all;
+}
+
+
+/* Status & Results */
+#app-status-message {
+    text-align: center;
+    height: 40px;
+    color: var(--color-cyan-glow);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+#solution-display-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+/* In-Line Solution Container */
+.solution-wizard-card {
+    background: var(--color-background-card);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 100%;
+    box-shadow: var(--style-shadow-depth);
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.solution-card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+.solution-card-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+}
+.solution-card-header .icon {
+    font-size: 3rem;
+    color: var(--color-blue-accent);
+    margin-bottom: 1rem;
+}
+.solution-card-header small {
+    color: var(--color-text-subtle) !important;
+    font-weight: 400 !important;
+    font-size: 0.9rem;
+}
+
+.step-detail-area {
+    text-align: center;
+    min-height: 100px;
+    margin-bottom: 1.5rem;
+}
+.step-detail-area h3 {
+    font-size: 1.4rem;
+    color: var(--color-blue-accent);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+.step-detail-area p {
+    color: var(--color-text-main);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+.step-detail-area .code-block {
+    background: var(--color-background-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+    color: var(--color-cyan-glow);
+    font-family: monospace;
+    text-align: left;
+    overflow-x: auto;
+}
+
+/* Navigation Controls */
+.step-navigation-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.step-control-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 400px;
+}
+
+.step-progress-dots {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.progress-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--color-text-subtle);
+    border-radius: 50%; /* Rounded dots restored */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.progress-dot.is-active {
+    background: var(--color-blue-accent);
+    transform: scale(1.2);
+}
+
+.navigation-button {
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.navigation-button:hover {
+    border-color: var(--color-blue-accent);
+    color: var(--color-blue-accent);
+}
+.navigation-button.primary {
+    background: var(--color-blue-accent);
+    border-color: var(--color-blue-accent);
+    color: white;
+}
+.navigation-button.primary:hover {
+    background: var(--color-cyan-glow);
+    border-color: var(--color-cyan-glow);
+}
+.navigation-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+    }
+    .header h1 {
+        font-size: 2rem;
+    }
+    .query-controls-group {
+        flex-wrap: wrap;
+    }
+    #analyze-button, #upload-label-button {
+        flex-grow: 1;
+        justify-content: center;
+    }
+}

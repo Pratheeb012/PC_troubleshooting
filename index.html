@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC trouble shooting assistance</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Application Header -->
+        <header class="header">
+            <h1>System Core AI</h1>
+            <p>Your Intelligent PC Troubleshooting Assistant</p>
+            <!-- Mode Toggle Button -->
+            <button id="device-mode-toggle">
+                <i class="fas fa-desktop"></i> Mode: PC
+            </button>
+            <!-- Platform Selection Buttons (Dynamic Content) -->
+            <div id="platform-options-container" class="platform-selection">
+                <!-- Platform buttons will be dynamically inserted here -->
+            </div>
+        </header>
+
+        <main>
+            <!-- Input Area -->
+            <div class="input-section">
+                <div class="query-controls-group">
+                    <!-- Text Input -->
+                    <input type="text" id="user-query-input" placeholder="Describe the problem (optional with screenshot)">
+                    
+                    <!-- Hidden File Input and Styled Label -->
+                    <input type="file" id="file-upload-input" accept="image/*" style="display: none;">
+                    <label for="file-upload-input" id="upload-label-button" class="upload-btn">
+                        <i class="fas fa-camera"></i> Attach
+                    </label>
+
+                    <!-- Main Search Button -->
+                    <button id="analyze-button">Analyze Problem</button>
+                </div>
+                
+                <!-- Image Preview Box -->
+                <div id="screenshot-preview-box" style="display: none;">
+                    <img id="screenshot-preview-image" src="" alt="Screenshot Preview">
+                    <p id="preview-file-name"></p>
+                </div>
+            </div>
+            
+            <!-- Status and Results Area -->
+            <div id="app-status-message"></div>
+
+            <div id="solution-display-area">
+                <!-- In-line solution wizard will be inserted here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
